@@ -1,0 +1,41 @@
+product_id,product_name,category,unit_price,unit_cost,supplier
+P001,Summit 28L Daypack,Backpacks,97.99,47.29,Supplier B
+P002,Ridge 45L Backpack,Backpacks,220.99,130.80,Supplier C
+P003,Expedition 65L Pack,Backpacks,200.99,101.51,Supplier D
+P004,Alpine 75L Pack,Backpacks,60.99,36.17,Supplier E
+P005,Trailblazer 32L Pack,Backpacks,79.99,38.15,Supplier F
+P006,Canyoneer 50L Pack,Backpacks,114.99,58.29,Supplier A
+P007,Ultralight 38L Pack,Backpacks,250.99,125.25,Supplier B
+P008,Basecamp 2P Tent,Tents and Shelters,375.99,208.39,Supplier C
+P009,Basecamp 4P Tent,Tents and Shelters,238.99,121.01,Supplier D
+P010,Stormguard 3P Tent,Tents and Shelters,272.99,127.00,Supplier E
+P011,Bivy Shelter Solo,Tents and Shelters,331.99,152.82,Supplier F
+P012,Tarp Shelter Ultralight,Tents and Shelters,343.99,203.69,Supplier A
+P013,Family Dome 6P Tent,Tents and Shelters,494.99,270.42,Supplier B
+P014,Granite Hiking Boots,Footwear,131.99,69.95,Supplier C
+P015,Riverstone Trail Runners,Footwear,163.99,96.78,Supplier D
+P016,Snowline Winter Boots,Footwear,81.99,49.06,Supplier E
+P017,Creek Waterproof Sandals,Footwear,215.99,111.13,Supplier F
+P018,Approach Shoes Pro,Footwear,178.99,93.36,Supplier A
+P019,Summit Leather Boots,Footwear,182.99,108.53,Supplier B
+P020,Down Jacket Expedition,Apparel,123.99,63.22,Supplier C
+P021,Rain Shell Stormproof,Apparel,201.99,112.59,Supplier D
+P022,Merino Base Layer Top,Apparel,225.99,120.59,Supplier E
+P023,Fleece Midlayer,Apparel,78.99,43.48,Supplier F
+P024,Hiking Pants Convertible,Apparel,224.99,108.20,Supplier A
+P025,Insulated Vest,Apparel,74.99,46.04,Supplier B
+P026,Titanium Cook Set,Camping Gear,233.99,123.20,Supplier C
+P027,Canister Stove Compact,Camping Gear,20.99,9.65,Supplier D
+P028,Sleeping Bag 20F,Camping Gear,231.99,139.74,Supplier E
+P029,Sleeping Pad Insulated,Camping Gear,88.99,50.60,Supplier F
+P030,Headlamp 400 Lumens,Camping Gear,172.99,93.58,Supplier A
+P031,Water Filter Pump,Camping Gear,272.99,153.51,Supplier B
+P032,Camp Chair Folding,Camping Gear,189.99,109.15,Supplier C
+P033,Climbing Harness Sport,Climbing,172.99,84.54,Supplier D
+P034,Climbing Rope 60m,Climbing,98.99,47.90,Supplier E
+P035,Chalk Bag Classic,Climbing,206.99,120.71,Supplier F
+P036,Belay Device Assisted,Climbing,149.99,68.41,Supplier A
+P037,Trail Map Compass,Navigation and Safety,327.99,170.96,Supplier B
+P038,GPS Handheld Navigator,Navigation and Safety,258.99,145.18,Supplier C
+P039,First Aid Kit Backcountry,Navigation and Safety,41.99,25.65,Supplier D
+P040,Emergency Bivy Sack,Navigation and Safety,159.99,76.53,Supplier E

@@ -1,0 +1,13 @@
+store_id,store_name,channel,region,city,state
+S01,Northwind Downtown Seattle,Retail Store,West,Seattle,WA
+S02,Northwind Boulder,Retail Store,West,Boulder,CO
+S03,Northwind Portland,Retail Store,West,Portland,OR
+S04,Northwind Denver Outlet,Outlet Store,West,Denver,CO
+S05,Northwind Chicago,Retail Store,Midwest,Chicago,IL
+S06,Northwind Minneapolis,Retail Store,Midwest,Minneapolis,MN
+S07,Northwind Burlington,Retail Store,Northeast,Burlington,VT
+S08,Northwind Boston,Retail Store,Northeast,Boston,MA
+S09,Northwind Asheville,Retail Store,South,Asheville,NC
+S10,Northwind Online Store,E-commerce,Online,Online,NA
+S11,Northwind Marketplace Channel,E-commerce,Online,Online,NA
+S12,Northwind Mobile App,E-commerce,Online,Online,NA
