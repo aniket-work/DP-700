@@ -1,0 +1,165 @@
+// DP-700 Episode 11: Real-Time Intelligence
+// 03_kql_analytics_and_windowing.kql
+// Core KQL for DP-700: filtering, projection, aggregation, joins, dynamic data,
+// time windows and anomaly detection. Run after scripts 01 and 02.
+
+// ---------------------------------------------------------------------------
+// 1. where, project, extend, sort, top
+// ---------------------------------------------------------------------------
+TelemetryCurated
+| where SourceSystem == "pos" and Amount >= 200
+| project EventTime, StoreId, DeviceId, Amount, Quantity, Detail
+| sort by Amount desc
+| take 10
+
+TelemetryCurated
+| where SourceSystem == "pos"
+| extend UnitPrice = round(Amount / Quantity, 2)
+| top 5 by UnitPrice desc
+
+// ---------------------------------------------------------------------------
+// 2. summarize with bin(), dcount(), percentile()
+// ---------------------------------------------------------------------------
+TelemetryCurated
+| where SourceSystem == "pos"
+| summarize Revenue = sum(Amount), Sales = count(), Devices = dcount(DeviceId),
+            P95Amount = percentile(Amount, 95)
+    by StoreId, Window5m = bin(EventTime, 5m)
+| order by Window5m asc, StoreId asc
+
+// ---------------------------------------------------------------------------
+// 3. arg_max(): the latest reading per device
+// ---------------------------------------------------------------------------
+TelemetryCurated
+| where SourceSystem == "trail_sensor"
+| summarize arg_max(EventTime, TemperatureC) by DeviceId, StoreId
+
+// ---------------------------------------------------------------------------
+// 4. Tumbling windows: bin() puts every event in exactly one fixed window.
+// ---------------------------------------------------------------------------
+TelemetryCurated
+| where SourceSystem == "pos"
+| summarize Sales = count(), Revenue = sum(Amount) by Window = bin(EventTime, 5m)
+| order by Window asc
+| render columnchart
+
+// ---------------------------------------------------------------------------
+// 5. Hopping windows: 5 minute windows that hop every 1 minute.
+//    mv-expand emits one row per window that contains the event.
+// ---------------------------------------------------------------------------
+let windowSize = 5m;
+let hop = 1m;
+TelemetryCurated
+| where SourceSystem == "pos"
+| extend FirstWindow = bin(EventTime - windowSize + hop, hop)
+| extend Windows = range(FirstWindow, bin(EventTime, hop), hop)
+| mv-expand Window = Windows to typeof(datetime)
+| summarize Sales = count(), Revenue = sum(Amount) by Window
+| extend WindowEnd = Window + windowSize
+| order by Window asc
+
+// ---------------------------------------------------------------------------
+// 6. Session windows for web visitors: a new session starts after a 5 minute gap.
+//    row_window_session needs the rows ordered by the partition key and time.
+//    The session key is named SessionKey, because SessionStart is created again by summarize
+//    and a duplicate column name fails.
+// ---------------------------------------------------------------------------
+TelemetryCurated
+| where SourceSystem == "web"
+| partition hint.strategy=native by DeviceId (
+    order by EventTime asc
+    | extend SessionKey = row_window_session(EventTime, 30m, 5m, DeviceId != prev(DeviceId))
+  )
+| summarize SessionStart = min(EventTime), SessionEnd = max(EventTime), Clicks = count(),
+            Pages = make_set(Detail)
+    by DeviceId, SessionKey
+| extend DurationSec = datetime_diff("second", SessionEnd, SessionStart)
+| order by DeviceId asc, SessionStart asc
+| project-away SessionKey
+| take 20
+
+// ---------------------------------------------------------------------------
+// 7. Sliding windows: a window is emitted when an event enters or leaves it,
+//    so every sliding window contains at least one event.
+//    Here: for each sensor reading, the readings in the 3 minutes ending at it.
+// ---------------------------------------------------------------------------
+let Readings = TelemetryCurated
+    | where SourceSystem == "trail_sensor" and DeviceId == "T-SUMMIT"
+    | project EventTime, TemperatureC
+    | extend JoinKey = 1;
+Readings
+| extend WindowEnd = EventTime
+| join kind=inner Readings on JoinKey
+| where EventTime1 <= WindowEnd and EventTime1 > WindowEnd - 3m
+| summarize ReadingsInWindow = count(), AvgTemp = round(avg(TemperatureC1), 2), MaxTemp = max(TemperatureC1)
+    by WindowEnd
+| order by WindowEnd asc
+| take 15
+
+// ---------------------------------------------------------------------------
+// 8. join (lookup, inner, leftouter) and union
+// ---------------------------------------------------------------------------
+let Stores = datatable(StoreId: string, StoreName: string, Region: string)
+[
+    "S01", "Northwind Ridge Store", "North",
+    "S02", "Northwind Lake Store", "East",
+    "S03", "Northwind Summit Store", "West"
+];
+TelemetryCurated
+| where SourceSystem == "pos"
+| summarize Revenue = sum(Amount) by StoreId
+| join kind=inner Stores on StoreId
+| project StoreName, Region, Revenue
+| order by Revenue desc
+
+// A let statement applies only to the query that follows it, so the Stores lookup is repeated here.
+let Stores = datatable(StoreId: string, StoreName: string, Region: string)
+[
+    "S01", "Northwind Ridge Store", "North",
+    "S02", "Northwind Lake Store", "East",
+    "S03", "Northwind Summit Store", "West"
+];
+TelemetryCurated
+| where SourceSystem == "trail_sensor"
+| summarize AvgTemp = avg(TemperatureC) by StoreId
+| join kind=leftouter (Stores) on StoreId
+| project StoreName, AvgTemp
+
+TelemetryCurated
+| where SourceSystem == "pos" and StoreId == "S01"
+| union (TelemetryCurated | where SourceSystem == "web" and StoreId == "S01")
+| summarize Events = count() by SourceSystem
+
+// ---------------------------------------------------------------------------
+// 9. parse_json() and mv-expand on dynamic data
+// ---------------------------------------------------------------------------
+TelemetryRaw
+| extend P = parse_json(tostring(Payload))
+| extend Keys = bag_keys(P)
+| mv-expand K = Keys to typeof(string)
+| summarize Rows = count() by K
+| order by Rows desc
+
+// ---------------------------------------------------------------------------
+// 10. Time series and anomaly detection.
+//     make-series builds one array per store in 1 minute bins.
+//     series_decompose_anomalies flags points that deviate from trend and seasonality.
+//     Expect the S02 POS burst (about 09:40 to 09:44) to stand out.
+// ---------------------------------------------------------------------------
+TelemetryCurated
+| where SourceSystem == "pos"
+| make-series Sales = count() default = 0 on EventTime
+    from datetime(2026-12-25T09:00:00Z) to datetime(2026-12-25T10:00:00Z) step 1m
+    by StoreId
+| extend (Anomalies, Score, Baseline) = series_decompose_anomalies(Sales, 1.5, -1, "linefit")
+| render anomalychart with (anomalycolumns = Anomalies)
+
+// Sensor fault spike at S03 (about 09:30 to 09:33).
+TelemetryCurated
+| where SourceSystem == "trail_sensor"
+| make-series Temp = avg(TemperatureC) default = real(null) on EventTime
+    from datetime(2026-12-25T09:00:00Z) to datetime(2026-12-25T10:00:00Z) step 1m
+    by DeviceId
+| extend Temp = series_fill_linear(Temp)
+| extend (Anomalies, Score, Baseline) = series_decompose_anomalies(Temp, 1.5, 0, "avg")
+| render anomalychart with (anomalycolumns = Anomalies)

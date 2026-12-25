@@ -30,7 +30,7 @@ Official study guide: https://learn.microsoft.com/en-us/credentials/certificatio
 | 08 | Loading Patterns: Full, Incremental, Dimensional Models and SCD | 22 to 25 min | Ingest and transform | [08-loading-patterns-dimensional-models](08-loading-patterns-dimensional-models/) |
 | 09 | OneLake Shortcuts, Mirroring and Choosing Data Stores and Tools | 22 to 25 min | Ingest and transform | [09-shortcuts-mirroring-data-stores](09-shortcuts-mirroring-data-stores/) |
 | 10 | Orchestration: Scheduling, Triggers, Parameters and Notebook/Pipeline Patterns | 22 to 25 min | Implement and manage | [10-orchestration](10-orchestration/) |
-| 11 | Real-Time Intelligence: Eventstreams, Eventhouse, KQL and Streaming | 24 to 25 min | Ingest and transform | Coming soon |
+| 11 | Real-Time Intelligence: Eventstreams, Eventhouse, KQL and Streaming | 24 to 25 min | Ingest and transform | [11-real-time-intelligence](11-real-time-intelligence/) |
 | 12 | Monitoring, Troubleshooting, Performance Optimization and Exam Strategy | 24 to 25 min | Monitor and optimize | Coming soon |
 
 ## How to use this repo

@@ -1,0 +1,109 @@
+// DP-700 Episode 11: Real-Time Intelligence
+// 02_update_policy_and_mv.kql
+// Update policy (raw to curated) and a materialized view (per store, per minute).
+// Run after 01_schema_and_ingest.kql in the KQL database eh_northwind_telemetry.
+//
+// Important exam point: an update policy runs only on data ingested AFTER the policy
+// is created. Rows already in TelemetryRaw are not processed by it. That is why this
+// script also backfills TelemetryCurated once with .set-or-append.
+
+// ---------------------------------------------------------------------------
+// 1. Curated table. Same database as the source (update policy requirement).
+//    The function output schema must match this table in column names, types and order.
+// ---------------------------------------------------------------------------
+.create table TelemetryCurated (
+    EventTime: datetime,
+    SourceSystem: string,
+    StoreId: string,
+    EventType: string,
+    DeviceId: string,
+    Amount: real,
+    Quantity: int,
+    TemperatureC: real,
+    Channel: string,
+    Detail: string
+)
+
+// ---------------------------------------------------------------------------
+// 2. Transformation function used by the update policy.
+//    Payload arrives as dynamic. Read fields with dot notation and tostring().
+// ---------------------------------------------------------------------------
+.create-or-alter function CurateTelemetry() {
+    TelemetryRaw
+    | extend Channel = coalesce(tostring(Payload.channel), SourceSystem)
+    | extend Detail = coalesce(tostring(Payload.payment), tostring(Payload.trail), tostring(Payload.page), "")
+    | project EventTime, SourceSystem, StoreId, EventType, DeviceId, Amount, Quantity, TemperatureC, Channel, Detail
+}
+
+// ---------------------------------------------------------------------------
+// 3. Update policy on the TARGET table.
+//    IsTransactional = false (default): if the policy fails, the source still keeps the rows.
+//    IsTransactional = true: if the policy fails, the ingestion into the source fails too.
+// ---------------------------------------------------------------------------
+// Live-verified on Fabric Eventhouse: .alter-merge sets the update policy.
+.alter-merge table TelemetryCurated policy update
+```
+[
+  {
+    "IsEnabled": true,
+    "Source": "TelemetryRaw",
+    "Query": "CurateTelemetry()",
+    "IsTransactional": false,
+    "PropagateIngestionProperties": false
+  }
+]
+```
+
+.show table TelemetryCurated policy update
+
+// ---------------------------------------------------------------------------
+// 4. One-time backfill of rows ingested before the policy existed.
+// ---------------------------------------------------------------------------
+.set-or-append TelemetryCurated <| CurateTelemetry()
+
+// ---------------------------------------------------------------------------
+// 5. Prove the update policy fires: ingest a small batch into the SOURCE table
+//    and watch it appear in the TARGET table without any orchestration.
+// ---------------------------------------------------------------------------
+.ingest inline into table TelemetryRaw with (format = "csv") <|
+2026-12-25T10:00:05Z,pos,S01,sale,POS-S01-02,129.0,1,,{"channel":"store","payment":"card"}
+2026-12-25T10:00:09Z,trail_sensor,S02,reading,T-LAKE,0.0,0,-2.4,{"trail":"T-LAKE","humidity":71}
+2026-12-25T10:00:12Z,web,S03,click,V004,0.0,0,,{"page":"/checkout","visitor":"V004"}
+
+TelemetryCurated
+| where EventTime >= datetime(2026-12-25T10:00:00Z)
+| project EventTime, SourceSystem, StoreId, Channel, Detail, Amount
+
+// ---------------------------------------------------------------------------
+// 6. Materialized view: events, revenue and units per store, source and minute.
+//    A materialized view query returns the materialized part plus the not yet
+//    materialized delta, so results are always up to date.
+// ---------------------------------------------------------------------------
+// Fabric Eventhouse note: creating the view with (backfill=true) was rejected in the live run,
+// so the materialized view covers rows ingested after it is created. Existing rows are still
+// available through the source table; query TelemetryCurated directly for the full history.
+.create materialized-view TelemetryByStoreMinute on table TelemetryCurated
+{
+    TelemetryCurated
+    | summarize Events = count(), Revenue = sum(Amount), Units = sum(Quantity)
+        by StoreId, SourceSystem, Minute = bin(EventTime, 1m)
+}
+
+.show materialized-view TelemetryByStoreMinute
+
+TelemetryByStoreMinute
+| where SourceSystem == "pos"
+| summarize Revenue = sum(Revenue), Events = sum(Events) by StoreId
+| order by Revenue desc
+
+// arg_max materialized view: latest sensor reading per device.
+.create materialized-view LatestSensorReading on table TelemetryCurated
+{
+    TelemetryCurated
+    | where SourceSystem == "trail_sensor"
+    | summarize arg_max(EventTime, TemperatureC, StoreId) by DeviceId
+}
+
+LatestSensorReading
+| project DeviceId, StoreId, EventTime, TemperatureC
+| order by DeviceId asc
