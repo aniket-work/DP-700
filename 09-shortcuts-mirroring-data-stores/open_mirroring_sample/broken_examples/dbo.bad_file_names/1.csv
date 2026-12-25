@@ -1,0 +1,2 @@
+order_id,store_id,quantity,sales_amount,status
+5001,1,1,249.0,Completed

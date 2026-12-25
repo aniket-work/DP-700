@@ -1,0 +1,2 @@
+order_id,store_id,quantity,sales_amount,status,__rowMarker__
+5002,2,2,158.0,Completed,0
