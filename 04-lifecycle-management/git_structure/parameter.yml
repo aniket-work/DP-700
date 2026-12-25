@@ -1,0 +1,38 @@
+# fabric-cicd parameter file for Northwind Trail Outfitters.
+# Place parameter.yml in the root of the repository_directory passed to FabricWorkspace.
+# The environment names (DEV, TEST, PROD) must match the `environment` argument of FabricWorkspace.
+# Placeholder values are used here instead of real item or workspace IDs.
+
+find_replace:
+  # Notebook text values: Lakehouse and Warehouse names per environment
+  - find_value: "lh_northwind_dev"
+    replace_value:
+      DEV: "lh_northwind_dev"
+      TEST: "lh_northwind_test"
+      PROD: "lh_northwind_prod"
+    item_type: "Notebook"
+    item_name: "NorthwindSales"
+
+  - find_value: "wh_northwind_analytics_dev"
+    replace_value:
+      DEV: "wh_northwind_analytics_dev"
+      TEST: "wh_northwind_analytics_test"
+      PROD: "wh_northwind_analytics_prod"
+    item_type: "Notebook"
+
+key_value_replace:
+  # Pipeline JSON: point the notebook activity at the notebook and workspace of the target stage.
+  # $items and $workspace are resolved by fabric-cicd in the target workspace.
+  - find_key: $.properties.activities[?(@.name=="Run NorthwindSales")].typeProperties.notebookId
+    replace_value:
+      DEV: "$items.Notebook.NorthwindSales.$id"
+      TEST: "$items.Notebook.NorthwindSales.$id"
+      PROD: "$items.Notebook.NorthwindSales.$id"
+    item_type: "DataPipeline"
+
+  - find_key: $.properties.activities[?(@.name=="Run NorthwindSales")].typeProperties.workspaceId
+    replace_value:
+      DEV: "$workspace.$id"
+      TEST: "$workspace.$id"
+      PROD: "$workspace.$id"
+    item_type: "DataPipeline"

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  NorthwindAnalytics: SDK-style SQL database project for the Fabric Data Warehouse wh_northwind_analytics.
+  Build:   dotnet build NorthwindAnalytics.sqlproj   (creates bin/Debug/NorthwindAnalytics.dacpac)
+  Deploy:  SqlPackage /Action:Publish /SourceFile:bin/Debug/NorthwindAnalytics.dacpac /TargetConnectionString:"<warehouse connection string>"
+  Only SDK-style projects are supported for Fabric Data Warehouse.
+-->
+<Project DefaultTargets="Build">
+  <Sdk Name="Microsoft.Build.Sql" Version="2.3.0" />
+  <PropertyGroup>
+    <Name>NorthwindAnalytics</Name>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.SqlDwUnifiedDatabaseSchemaProvider</DSP>
+    <ModelCollation>1033, CI</ModelCollation>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SqlServer.Dacpacs.FabricDw" Version="170.0.4">
+      <DatabaseVariableLiteralValue>master</DatabaseVariableLiteralValue>
+      <SuppressMissingDependenciesErrors>False</SuppressMissingDependenciesErrors>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <PreDeploy Include="Scripts\PreDeployment.sql" />
+    <PostDeploy Include="Scripts\PostDeployment.sql" />
+  </ItemGroup>
+  <Target Name="BeforeBuild">
+    <Delete Files="$(BaseIntermediateOutputPath)\project.assets.json" />
+  </Target>
+</Project>

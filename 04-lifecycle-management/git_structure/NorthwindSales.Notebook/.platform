@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NorthwindSales",
+    "description": "Loads the Northwind Trail Outfitters sales tables for the regional KPI report"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "generated-by-fabric-do-not-edit"
+  }
+}
