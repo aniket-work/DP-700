@@ -1,0 +1,57 @@
+# Fabric Environment specification: env_northwind_spark
+# DP-700 Episode 02, scenario: Northwind Trail Outfitters (fictional), workspace: test-lab
+#
+# This file documents the settings to apply in the Fabric Environment item
+# env_northwind_spark. Create the Environment in the workspace, set the values
+# below in the Environment editor (Spark compute, Libraries), then Save and Publish.
+# Values are the intended configuration, written in a readable, exportable form.
+
+environment:
+  name: env_northwind_spark
+  description: >-
+    Shared Spark configuration for the Northwind Trail Outfitters Silver and Gold
+    notebooks. Keeps V-Order and optimize write on, and pins the runtime so every
+    notebook runs with the same settings.
+
+  # Runtime: Runtime 2.0 is the default for new workspaces (Spark 4.1, Python 3.13, Delta Lake 4.2).
+  # Use 1.3 only when a workload is not yet compatible with Runtime 2.0.
+  runtime_version: "2.0"
+
+  # Compute: use the workspace pool. Driver and executor sizes follow the pool
+  # defaults unless a workload needs a different node size.
+  compute:
+    pool: workspace_default        # Starter Pool unless the workspace default pool was changed
+    driver_cores: default
+    executor_cores: default
+    dynamic_executor_allocation: true
+
+  spark_properties:
+    # V-Order: write-time layout optimization for fast reads across Fabric engines (Fabric default: enabled)
+    spark.sql.parquet.vorder.enabled: "true"
+    # Optimize write: combine small files during writes to Delta tables
+    spark.microsoft.delta.optimizeWrite.enabled: "true"
+    # Adaptive query execution: let Spark adjust joins and partitions at runtime
+    spark.sql.adaptive.enabled: "true"
+    # Native execution engine (Velox based) for supported operators; falls back to the JVM when unsupported
+    spark.native.enabled: "true"
+    # High concurrency: maximum notebooks that may share one Spark session (default 5, allowed 2 to 50)
+    spark.highConcurrency.max: "5"
+
+  libraries:
+    # Public libraries from PyPI. Keep the list short and pin versions for reproducibility.
+    public:
+      - name: great-expectations
+        version: "1.3.0"      # example data quality library; remove if not needed
+    custom: []                 # .whl or .jar files uploaded to the Environment
+
+  publishing:
+    # After editing libraries or Spark properties, select Publish.
+    # Changes apply to new Spark sessions, not to sessions that are already running.
+    required_after_change: true
+
+  usage:
+    attach_to_notebook: "Open the notebook, Environment dropdown, choose env_northwind_spark"
+    set_as_workspace_default: >-
+      Workspace settings > Data Engineering/Science > Spark settings > Environment tab >
+      turn on Set default environment > select env_northwind_spark > Save.
+      After that, only workspace admins can change the default Environment.
