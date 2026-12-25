@@ -27,9 +27,9 @@ Official study guide: https://learn.microsoft.com/en-us/credentials/certificatio
 | 05 | Security and Governance Part 1: Workspace, Item and OneLake Security | 19 to 20 min | Implement and manage | [05-security-onelake-access](05-security-onelake-access/) |
 | 06 | Security and Governance Part 2: RLS, CLS, OLS, Dynamic Data Masking, Labels, Endorsement and Audit Logs | 18 to 19 min | Implement and manage | [06-security-masking-governance](06-security-masking-governance/) |
 | 07 | Data Pipelines and Dataflows Gen2: Batch Ingestion | 19 to 20 min | Ingest and transform | [07-pipelines-and-dataflows](07-pipelines-and-dataflows/) |
-| 08 | Loading Patterns: Full, Incremental, Dimensional Models and SCD | 22 to 25 min | Ingest and transform | Coming soon |
-| 09 | OneLake Shortcuts, Mirroring and Choosing Data Stores and Tools | 22 to 25 min | Ingest and transform | Coming soon |
-| 10 | Orchestration: Scheduling, Triggers, Parameters and Notebook/Pipeline Patterns | 22 to 25 min | Implement and manage | Coming soon |
+| 08 | Loading Patterns: Full, Incremental, Dimensional Models and SCD | 22 to 25 min | Ingest and transform | [08-loading-patterns-dimensional-models](08-loading-patterns-dimensional-models/) |
+| 09 | OneLake Shortcuts, Mirroring and Choosing Data Stores and Tools | 22 to 25 min | Ingest and transform | [09-shortcuts-mirroring-data-stores](09-shortcuts-mirroring-data-stores/) |
+| 10 | Orchestration: Scheduling, Triggers, Parameters and Notebook/Pipeline Patterns | 22 to 25 min | Implement and manage | [10-orchestration](10-orchestration/) |
 | 11 | Real-Time Intelligence: Eventstreams, Eventhouse, KQL and Streaming | 24 to 25 min | Ingest and transform | Coming soon |
 | 12 | Monitoring, Troubleshooting, Performance Optimization and Exam Strategy | 24 to 25 min | Monitor and optimize | Coming soon |
 

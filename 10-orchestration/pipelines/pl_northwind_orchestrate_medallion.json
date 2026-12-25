@@ -1,0 +1,227 @@
+{
+  "name": "pl_northwind_orchestrate_medallion",
+  "properties": {
+    "description": "Northwind Trail Outfitters orchestration reference for workspace test-lab. Parameters p_run_date, p_env and p_simulate_failure drive an If Condition. The clean path stages orders and records Succeeded. The controlled failure path sets a variable and ends with a Fail activity so the pipeline run reports Failed instead of a false green Succeeded. Item and connection identifiers are placeholders: choose lh_northwind_bronze and wh_northwind_analytics in the Fabric pipeline editor.",
+    "parameters": {
+      "p_run_date": {
+        "type": "string",
+        "defaultValue": "2026-12-25"
+      },
+      "p_env": {
+        "type": "string",
+        "defaultValue": "dev"
+      },
+      "p_simulate_failure": {
+        "type": "bool",
+        "defaultValue": false
+      }
+    },
+    "variables": {
+      "v_run_label": {
+        "type": "String",
+        "defaultValue": ""
+      },
+      "v_outcome": {
+        "type": "String",
+        "defaultValue": ""
+      }
+    },
+    "activities": [
+      {
+        "name": "Set_Run_Label",
+        "type": "SetVariable",
+        "dependsOn": [],
+        "policy": {
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "variableName": "v_run_label",
+          "value": {
+            "value": "@concat(pipeline().parameters.p_env, ' ', pipeline().parameters.p_run_date, ' ', utcNow())",
+            "type": "Expression"
+          }
+        }
+      },
+      {
+        "name": "If_Simulate_Failure",
+        "type": "IfCondition",
+        "dependsOn": [
+          {
+            "activity": "Set_Run_Label",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "expression": {
+            "value": "@equals(pipeline().parameters.p_simulate_failure, true)",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "name": "Set_Outcome_Failed",
+              "type": "SetVariable",
+              "dependsOn": [],
+              "typeProperties": {
+                "variableName": "v_outcome",
+                "value": "Failed"
+              }
+            },
+            {
+              "name": "Fail_Simulated_Load",
+              "type": "Fail",
+              "dependsOn": [
+                {
+                  "activity": "Set_Outcome_Failed",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ],
+              "typeProperties": {
+                "message": {
+                  "value": "@concat('Simulated Northwind load failure for ', pipeline().parameters.p_run_date, ' in ', pipeline().parameters.p_env)",
+                  "type": "Expression"
+                },
+                "errorCode": "NW_LOAD_FAILED"
+              }
+            }
+          ],
+          "ifFalseActivities": [
+            {
+              "name": "Script_Record_Stage",
+              "type": "Script",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.00:10:00",
+                "retry": 1,
+                "retryIntervalInSeconds": 30,
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "typeProperties": {
+                "scripts": [
+                  {
+                    "type": "Query",
+                    "text": {
+                      "value": "@concat('SELECT ''', pipeline().parameters.p_run_date, ''' AS run_date, ''', pipeline().parameters.p_env, ''' AS env, COUNT(*) AS store_rows FROM dbo.dim_store')",
+                      "type": "Expression"
+                    }
+                  }
+                ],
+                "scriptBlockExecutionTimeout": "0.00:10:00"
+              },
+              "linkedService": {
+                "name": "wh_northwind_analytics",
+                "properties": {
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "endpoint": "choose wh_northwind_analytics in the pipeline editor",
+                    "artifactId": "placeholder",
+                    "workspaceId": "placeholder"
+                  }
+                }
+              }
+            },
+            {
+              "name": "Notebook_Stage_Orders",
+              "type": "TridentNotebook",
+              "dependsOn": [
+                {
+                  "activity": "Script_Record_Stage",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ],
+              "policy": {
+                "timeout": "0.00:12:00",
+                "retry": 1,
+                "retryIntervalInSeconds": 30,
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "typeProperties": {
+                "notebookId": "placeholder",
+                "workspaceId": "placeholder",
+                "parameters": {
+                  "run_date": {
+                    "value": {
+                      "value": "@pipeline().parameters.p_run_date",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "env": {
+                    "value": {
+                      "value": "@pipeline().parameters.p_env",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "simulate_failure": {
+                    "value": {
+                      "value": "false",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            {
+              "name": "Set_Outcome_Succeeded",
+              "type": "SetVariable",
+              "dependsOn": [
+                {
+                  "activity": "Notebook_Stage_Orders",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ],
+              "typeProperties": {
+                "variableName": "v_outcome",
+                "value": "Succeeded"
+              }
+            },
+            {
+              "name": "Set_Outcome_After_Notebook_Failure",
+              "type": "SetVariable",
+              "dependsOn": [
+                {
+                  "activity": "Notebook_Stage_Orders",
+                  "dependencyConditions": [
+                    "Failed"
+                  ]
+                }
+              ],
+              "typeProperties": {
+                "variableName": "v_outcome",
+                "value": "NotebookFailed"
+              }
+            },
+            {
+              "name": "Fail_After_Notebook_Failure",
+              "type": "Fail",
+              "dependsOn": [
+                {
+                  "activity": "Set_Outcome_After_Notebook_Failure",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ],
+              "typeProperties": {
+                "message": "Notebook_Stage_Orders failed. The failure branch ends with Fail so the pipeline run is Failed, not Succeeded.",
+                "errorCode": "NW_NOTEBOOK_FAILED"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
