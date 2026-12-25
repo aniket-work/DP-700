@@ -1,0 +1,602 @@
+[
+  {
+    "customer_id": "C0001",
+    "customer_name": "Ethan Hughes",
+    "email": "ethan.hughes1.at.example",
+    "loyalty_tier": "Silver",
+    "home_store_id": "S08",
+    "region": "East",
+    "signup_date": "2024-09-21",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0002",
+    "customer_name": "Ava Patel",
+    "email": "ava.patel2.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S10",
+    "region": "East",
+    "signup_date": "2023-12-09",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0003",
+    "customer_name": "Caleb Alvarez",
+    "email": "caleb.alvarez3.at.example",
+    "loyalty_tier": null,
+    "home_store_id": "S10",
+    "region": "East",
+    "signup_date": "2025-01-13",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0004",
+    "customer_name": "Ruby Singh",
+    "email": "ruby.singh4.at.example",
+    "loyalty_tier": null,
+    "home_store_id": "S02",
+    "region": "West",
+    "signup_date": "2024-01-08",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0005",
+    "customer_name": "Diego Nguyen",
+    "email": "diego.nguyen5.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S07",
+    "region": "Central",
+    "signup_date": "2023-03-23",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0006",
+    "customer_name": "Ethan Larsen",
+    "email": "ethan.larsen6.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S02",
+    "region": "West",
+    "signup_date": "2024-03-07",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0007",
+    "customer_name": "Iris Fischer",
+    "email": "iris.fischer7.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S10",
+    "region": "East",
+    "signup_date": "2024-10-08",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0008",
+    "customer_name": "Felix Walsh",
+    "email": "felix.walsh8.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S03",
+    "region": "West",
+    "signup_date": "2024-02-11",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0009",
+    "customer_name": "Zoe Larsen",
+    "email": "zoe.larsen9.at.example",
+    "loyalty_tier": "Gold",
+    "home_store_id": "S07",
+    "region": "Central",
+    "signup_date": "2023-01-03",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0010",
+    "customer_name": "Jonah Morgan",
+    "email": "jonah.morgan10.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S12",
+    "region": "West",
+    "signup_date": "2024-10-13",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0011",
+    "customer_name": "Marcus Carter",
+    "email": "marcus.carter11.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S12",
+    "region": "West",
+    "signup_date": "2023-10-23",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0012",
+    "customer_name": "Iris Alvarez",
+    "email": "iris.alvarez12.at.example",
+    "loyalty_tier": "Gold",
+    "home_store_id": "S08",
+    "region": "East",
+    "signup_date": "2023-02-06",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0013",
+    "customer_name": "Theo Larsen",
+    "email": "theo.larsen13.at.example",
+    "loyalty_tier": "Silver",
+    "home_store_id": "S02",
+    "region": "West",
+    "signup_date": "2023-03-13",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0014",
+    "customer_name": "Diego Okafor",
+    "email": "diego.okafor14.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S06",
+    "region": "Central",
+    "signup_date": "2024-02-22",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0015",
+    "customer_name": "Silas Carter",
+    "email": "silas.carter15.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S04",
+    "region": "West",
+    "signup_date": "2025-06-12",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0016",
+    "customer_name": "Lena Bennett",
+    "email": "lena.bennett16.at.example",
+    "loyalty_tier": "Silver",
+    "home_store_id": "S02",
+    "region": "West",
+    "signup_date": "2023-10-09",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0017",
+    "customer_name": "Priya Carter",
+    "email": "priya.carter17.at.example",
+    "loyalty_tier": null,
+    "home_store_id": "S06",
+    "region": "Central",
+    "signup_date": "2024-07-05",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0018",
+    "customer_name": "Felix Fischer",
+    "email": "felix.fischer18.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S08",
+    "region": "East",
+    "signup_date": "2025-06-07",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0019",
+    "customer_name": "Ethan Morgan",
+    "email": "ethan.morgan19.at.example",
+    "loyalty_tier": "Silver",
+    "home_store_id": "S03",
+    "region": "West",
+    "signup_date": "2023-07-23",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0020",
+    "customer_name": "Priya Bennett",
+    "email": "priya.bennett20.at.example",
+    "loyalty_tier": "Silver",
+    "home_store_id": "S02",
+    "region": "West",
+    "signup_date": "2025-07-24",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0021",
+    "customer_name": "Zoe Costa",
+    "email": "zoe.costa21.at.example",
+    "loyalty_tier": "Silver",
+    "home_store_id": "S06",
+    "region": "Central",
+    "signup_date": "2025-03-26",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0022",
+    "customer_name": "Noah Nguyen",
+    "email": "noah.nguyen22.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S09",
+    "region": "East",
+    "signup_date": "2024-11-22",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0023",
+    "customer_name": "Diego Singh",
+    "email": "diego.singh23.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S08",
+    "region": "East",
+    "signup_date": "2025-09-02",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0024",
+    "customer_name": "Maya Bennett",
+    "email": "maya.bennett24.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S03",
+    "region": "West",
+    "signup_date": "2025-06-19",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0025",
+    "customer_name": "Zoe Nguyen",
+    "email": "zoe.nguyen25.at.example",
+    "loyalty_tier": "Silver",
+    "home_store_id": "S06",
+    "region": "Central",
+    "signup_date": "2023-02-13",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0026",
+    "customer_name": "Ruby Walsh",
+    "email": "ruby.walsh26.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S10",
+    "region": "East",
+    "signup_date": "2024-02-03",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0027",
+    "customer_name": "Theo Larsen",
+    "email": "theo.larsen27.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S04",
+    "region": "West",
+    "signup_date": "2023-01-12",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0028",
+    "customer_name": "Marcus Alvarez",
+    "email": "marcus.alvarez28.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S08",
+    "region": "East",
+    "signup_date": "2023-11-25",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0029",
+    "customer_name": "Nora Alvarez",
+    "email": "nora.alvarez29.at.example",
+    "loyalty_tier": "Silver",
+    "home_store_id": "S02",
+    "region": "West",
+    "signup_date": "2024-11-07",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0030",
+    "customer_name": "Nora Larsen",
+    "email": null,
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S02",
+    "region": "West",
+    "signup_date": "2025-05-10",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0031",
+    "customer_name": "Iris Carter",
+    "email": "iris.carter31.at.example",
+    "loyalty_tier": "Silver",
+    "home_store_id": "S03",
+    "region": "West",
+    "signup_date": "2025-04-10",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0032",
+    "customer_name": "Iris Bennett",
+    "email": null,
+    "loyalty_tier": "Silver",
+    "home_store_id": "S05",
+    "region": "Central",
+    "signup_date": "2024-12-02",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0033",
+    "customer_name": "June Reyes",
+    "email": null,
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S07",
+    "region": "Central",
+    "signup_date": "2024-01-27",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0034",
+    "customer_name": "Liam Larsen",
+    "email": null,
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S12",
+    "region": "West",
+    "signup_date": "2024-09-03",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0035",
+    "customer_name": "Hazel Alvarez",
+    "email": "hazel.alvarez35.at.example",
+    "loyalty_tier": "Silver",
+    "home_store_id": "S11",
+    "region": "East",
+    "signup_date": "2024-05-26",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0036",
+    "customer_name": "Jonah Patel",
+    "email": "jonah.patel36.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S12",
+    "region": "West",
+    "signup_date": "2023-04-23",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0037",
+    "customer_name": "June Alvarez",
+    "email": "june.alvarez37.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S12",
+    "region": "West",
+    "signup_date": "2023-05-07",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0038",
+    "customer_name": "Marcus Walsh",
+    "email": "marcus.walsh38.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S03",
+    "region": "West",
+    "signup_date": "2023-10-08",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0039",
+    "customer_name": "Caleb Walsh",
+    "email": null,
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S03",
+    "region": "West",
+    "signup_date": "2023-05-19",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0040",
+    "customer_name": "Zoe Nguyen",
+    "email": null,
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S12",
+    "region": "West",
+    "signup_date": "2023-07-05",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0041",
+    "customer_name": "Miles Walsh",
+    "email": "miles.walsh41.at.example",
+    "loyalty_tier": "Gold",
+    "home_store_id": "S10",
+    "region": "East",
+    "signup_date": "2023-10-13",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0042",
+    "customer_name": "Zoe Reyes",
+    "email": "zoe.reyes42.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S09",
+    "region": "East",
+    "signup_date": "2024-03-04",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0043",
+    "customer_name": "June Costa",
+    "email": "june.costa43.at.example",
+    "loyalty_tier": "Silver",
+    "home_store_id": "S03",
+    "region": "West",
+    "signup_date": "2023-12-21",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0044",
+    "customer_name": "Ruby Patel",
+    "email": "ruby.patel44.at.example",
+    "loyalty_tier": "Gold",
+    "home_store_id": "S09",
+    "region": "East",
+    "signup_date": "2023-06-30",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0045",
+    "customer_name": "Ava Alvarez",
+    "email": "ava.alvarez45.at.example",
+    "loyalty_tier": "Silver",
+    "home_store_id": "S06",
+    "region": "Central",
+    "signup_date": "2023-06-30",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0046",
+    "customer_name": "Hazel Alvarez",
+    "email": "hazel.alvarez46.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S06",
+    "region": "Central",
+    "signup_date": "2024-01-08",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0047",
+    "customer_name": "Diego Reyes",
+    "email": "diego.reyes47.at.example",
+    "loyalty_tier": null,
+    "home_store_id": "S06",
+    "region": "Central",
+    "signup_date": "2025-06-26",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0048",
+    "customer_name": "Lena Morgan",
+    "email": "lena.morgan48.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S05",
+    "region": "Central",
+    "signup_date": "2023-03-29",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0049",
+    "customer_name": "Theo Patel",
+    "email": "theo.patel49.at.example",
+    "loyalty_tier": "Gold",
+    "home_store_id": "S11",
+    "region": "East",
+    "signup_date": "2023-08-07",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0050",
+    "customer_name": "Ethan Reyes",
+    "email": "ethan.reyes50.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S11",
+    "region": "East",
+    "signup_date": "2023-07-22",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0051",
+    "customer_name": "June Singh",
+    "email": "june.singh51.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S04",
+    "region": "West",
+    "signup_date": "2024-07-20",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0052",
+    "customer_name": "Jonah Bennett",
+    "email": "jonah.bennett52.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S05",
+    "region": "Central",
+    "signup_date": "2023-04-13",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0053",
+    "customer_name": "Owen Larsen",
+    "email": "owen.larsen53.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S06",
+    "region": "Central",
+    "signup_date": "2025-02-05",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0054",
+    "customer_name": "Caleb Brooks",
+    "email": "caleb.brooks54.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S09",
+    "region": "East",
+    "signup_date": "2025-04-07",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0055",
+    "customer_name": "Lena Nguyen",
+    "email": "lena.nguyen55.at.example",
+    "loyalty_tier": "Silver",
+    "home_store_id": "S02",
+    "region": "West",
+    "signup_date": "2024-02-08",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0056",
+    "customer_name": "Lena Walsh",
+    "email": "lena.walsh56.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S11",
+    "region": "East",
+    "signup_date": "2023-03-11",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0057",
+    "customer_name": "Ethan Carter",
+    "email": "ethan.carter57.at.example",
+    "loyalty_tier": "Bronze",
+    "home_store_id": "S03",
+    "region": "West",
+    "signup_date": "2024-01-18",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0058",
+    "customer_name": "Silas Singh",
+    "email": "silas.singh58.at.example",
+    "loyalty_tier": "Gold",
+    "home_store_id": "S11",
+    "region": "East",
+    "signup_date": "2025-08-28",
+    "marketing_opt_in": true
+  },
+  {
+    "customer_id": "C0059",
+    "customer_name": "Clara Hughes",
+    "email": "clara.hughes59.at.example",
+    "loyalty_tier": "Silver",
+    "home_store_id": "S12",
+    "region": "West",
+    "signup_date": "2023-09-24",
+    "marketing_opt_in": false
+  },
+  {
+    "customer_id": "C0060",
+    "customer_name": "Noah Brooks",
+    "email": "noah.brooks60.at.example",
+    "loyalty_tier": "Gold",
+    "home_store_id": "S11",
+    "region": "East",
+    "signup_date": "2024-07-21",
+    "marketing_opt_in": false
+  }
+]
