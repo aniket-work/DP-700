@@ -1,0 +1,78 @@
+{
+  "workspace": "test-lab",
+  "lakehouse": "lh_northwind_bronze",
+  "onelake_security_enabled": true,
+  "sql_analytics_endpoint_mode": "UsersIdentity",
+  "default_reader_policy": {
+    "role_name": "DefaultReader",
+    "virtual_membership_from_read_all": false,
+    "note": "Disabled virtual ReadAll inheritance so only explicit Grant roles apply to Viewers and item-Read users."
+  },
+  "roles": [
+    {
+      "name": "StoreAnalystsRead",
+      "type": "Grant",
+      "permission": "Read",
+      "scope": "SelectedData",
+      "paths": [
+        "Tables/orders",
+        "Tables/stores",
+        "Tables/products"
+      ],
+      "rls": {
+        "Tables/orders": "region IN ('West', 'Mountain')"
+      },
+      "cls": {
+        "Tables/orders": [
+          "order_id",
+          "store_id",
+          "product_id",
+          "order_date",
+          "quantity",
+          "net_amount"
+        ]
+      },
+      "members": [
+        "liam_chen"
+      ]
+    },
+    {
+      "name": "ExternalAuditorsFiles",
+      "type": "Grant",
+      "permission": "Read",
+      "scope": "SelectedData",
+      "paths": [
+        "Files/partner_feeds",
+        "Tables/orders"
+      ],
+      "rls": {
+        "Tables/orders": "order_date >= '2026-01-01'"
+      },
+      "cls": {
+        "Tables/orders": [
+          "order_id",
+          "store_id",
+          "order_date",
+          "net_amount"
+        ]
+      },
+      "members": [
+        "maya_patel"
+      ]
+    },
+    {
+      "name": "PartnerDropIngest",
+      "type": "Grant",
+      "permission": "ReadWrite",
+      "scope": "SelectedData",
+      "paths": [
+        "Files/partner_feeds"
+      ],
+      "rls": {},
+      "cls": {},
+      "members": [
+        "partner_ingest_sp"
+      ]
+    }
+  ]
+}

@@ -24,7 +24,7 @@ Official study guide: https://learn.microsoft.com/en-us/credentials/certificatio
 | 02 | Configuring Fabric Workspace Settings: Spark, OneLake, Domains and Apache Airflow | 20 to 22 min | Implement and manage | [02-workspace-settings](02-workspace-settings/) |
 | 03 | Lakehouse Essentials: Delta Tables, PySpark and SQL | 22 to 25 min | Ingest and transform | [03-lakehouse-pyspark-sql](03-lakehouse-pyspark-sql/) |
 | 04 | Lifecycle Management: Git Integration, Deployment Pipelines and Database Projects | 22 to 25 min | Implement and manage | [04-lifecycle-management](04-lifecycle-management/) |
-| 05 | Security and Governance Part 1: Workspace, Item and OneLake Security | 22 to 25 min | Implement and manage | Coming soon |
+| 05 | Security and Governance Part 1: Workspace, Item and OneLake Security | 19 to 20 min | Implement and manage | [05-security-onelake-access](05-security-onelake-access/) |
 | 06 | Security and Governance Part 2: RLS, CLS, OLS, Dynamic Data Masking, Labels, Endorsement and Audit Logs | 22 to 25 min | Implement and manage | Coming soon |
 | 07 | Data Pipelines and Dataflows Gen2: Batch Ingestion | 22 to 25 min | Ingest and transform | Coming soon |
 | 08 | Loading Patterns: Full, Incremental, Dimensional Models and SCD | 22 to 25 min | Ingest and transform | Coming soon |
