@@ -1,0 +1,13 @@
+order_id,order_date,store_id,store_name,product_sku,product_name,quantity,unit_price,channel,customer_email
+NW-241201,2026-12-24,1,Banff Trailhead,SKU-TENT-01,Alpine Tent,2,189.00,store,nora.fielding@northwind.example
+NW-241202,2026-12-24,2, Calgary Downtown ,SKU-PACK-02,trail pack,1,79.50,ONLINE,liam.carter@northwind.example
+NW-241203,2026-12-24,3,vancouver harbour,SKU-BOOT-03,Ridge Hiking Boots,1,149.99,Online,aisha.rahman@northwind.example
+NW-241204,2026-12-24,4,Montreal Plateau,SKU-JACK-04,Storm Shell Jacket,3,129.00,STORE,sofia.martin@northwind.example
+NW-241205,2026-12-24,5,Halifax Waterfront,SKU-LAMP-05,Camp Lantern,4,34.25,store,noah.tremblay@northwind.example
+NW-241206,2026-12-24,6,Calgary Downtown,SKU-PACK-02,Trail Pack,2,79.50,online,emma.wilson@northwind.example
+NW-241207,2026-12-24,1,Banff Trailhead,SKU-BOOT-03,Ridge Hiking Boots,-1,149.99,store,oliver.brown@northwind.example
+NW-241208,2026-12-24,2,Calgary Downtown,SKU-TENT-01,Alpine Tent,1,189.00,STORE,ava.taylor@northwind.example
+NW-241209,,3,Vancouver Harbour,SKU-LAMP-05,Camp Lantern,2,34.25,online,lucas.roy@northwind.example
+NW-241210,2026-12-24,4,Montreal Plateau,SKU-JACK-04,Storm Shell Jacket,1,129.00,store,mia.gagnon@northwind.example
+NW-241203,2026-12-24,3,Vancouver Harbour,SKU-BOOT-03,Ridge Hiking Boots,1,149.99,Online,aisha.rahman@northwind.example
+NW-241211,2026-12-24,5,Halifax Waterfront,SKU-PACK-02,Trail Pack,abc,79.50,store,ethan.clarke@northwind.example

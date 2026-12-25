@@ -1,0 +1,331 @@
+{
+  "name": "pl_northwind_batch_ingest",
+  "properties": {
+    "description": "Northwind Trail Outfitters nightly batch ingestion in workspace test-lab. Get Metadata lists the daily order files in the lakehouse folder, ForEach copies each file into the bronze Delta table, then a Notebook activity builds the cleansed silver table. Connection and item IDs are placeholders: pick the lh_northwind_bronze Lakehouse in the Fabric pipeline editor.",
+    "parameters": {
+      "p_source_folder": {
+        "type": "string",
+        "defaultValue": "raw/daily_orders"
+      },
+      "p_run_date": {
+        "type": "string",
+        "defaultValue": "2026-12-25"
+      },
+      "p_target_table": {
+        "type": "string",
+        "defaultValue": "bronze_daily_orders"
+      }
+    },
+    "variables": {
+      "v_files_found": {
+        "type": "Integer",
+        "defaultValue": 0
+      }
+    },
+    "activities": [
+      {
+        "name": "Get_Daily_Order_Files",
+        "type": "GetMetadata",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.00:10:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "datasetSettings": {
+            "type": "LakehouseFile",
+            "typeProperties": {
+              "location": {
+                "type": "LakehouseLocation",
+                "folderPath": {
+                  "value": "@pipeline().parameters.p_source_folder",
+                  "type": "Expression"
+                }
+              },
+              "lakehouse": {
+                "name": "lh_northwind_bronze",
+                "workspace": "test-lab"
+              }
+            }
+          },
+          "fieldList": [
+            "childItems",
+            "exists",
+            "itemName"
+          ]
+        }
+      },
+      {
+        "name": "Set_Files_Found",
+        "type": "SetVariable",
+        "dependsOn": [
+          {
+            "activity": "Get_Daily_Order_Files",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "variableName": "v_files_found",
+          "value": {
+            "value": "@length(activity('Get_Daily_Order_Files').output.childItems)",
+            "type": "Expression"
+          }
+        }
+      },
+      {
+        "name": "If_Files_Arrived",
+        "type": "IfCondition",
+        "dependsOn": [
+          {
+            "activity": "Set_Files_Found",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "expression": {
+            "value": "@greater(variables('v_files_found'), 0)",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "name": "ForEach_Daily_File",
+              "type": "ForEach",
+              "dependsOn": [],
+              "typeProperties": {
+                "items": {
+                  "value": "@activity('Get_Daily_Order_Files').output.childItems",
+                  "type": "Expression"
+                },
+                "isSequential": true,
+                "activities": [
+                  {
+                    "name": "Copy_Daily_File_To_Bronze",
+                    "type": "Copy",
+                    "dependsOn": [],
+                    "policy": {
+                      "timeout": "0.01:00:00",
+                      "retry": 1,
+                      "retryIntervalInSeconds": 30,
+                      "secureOutput": false,
+                      "secureInput": false
+                    },
+                    "typeProperties": {
+                      "source": {
+                        "type": "DelimitedTextSource",
+                        "storeSettings": {
+                          "type": "LakehouseReadSettings",
+                          "recursive": false,
+                          "wildcardFolderPath": {
+                            "value": "@pipeline().parameters.p_source_folder",
+                            "type": "Expression"
+                          },
+                          "wildcardFileName": {
+                            "value": "@item().name",
+                            "type": "Expression"
+                          }
+                        },
+                        "formatSettings": {
+                          "type": "DelimitedTextReadSettings",
+                          "firstRowAsHeader": true
+                        }
+                      },
+                      "sink": {
+                        "type": "LakehouseTableSink",
+                        "tableActionOption": "Append",
+                        "partitionOption": "None",
+                        "datasetSettings": {
+                          "type": "LakehouseTable",
+                          "typeProperties": {
+                            "schema": "dbo",
+                            "table": {
+                              "value": "@pipeline().parameters.p_target_table",
+                              "type": "Expression"
+                            },
+                            "tablePath": "dbo/@pipeline().parameters.p_target_table"
+                          }
+                        }
+                      },
+                      "enableStaging": false,
+                      "translator": {
+                        "type": "TabularTranslator",
+                        "typeConversion": true,
+                        "mappings": [
+                          {
+                            "source": {
+                              "name": "order_id",
+                              "type": "String"
+                            },
+                            "sink": {
+                              "name": "order_id",
+                              "type": "String"
+                            }
+                          },
+                          {
+                            "source": {
+                              "name": "order_date",
+                              "type": "String"
+                            },
+                            "sink": {
+                              "name": "order_date",
+                              "type": "String"
+                            }
+                          },
+                          {
+                            "source": {
+                              "name": "store_id",
+                              "type": "String"
+                            },
+                            "sink": {
+                              "name": "store_id",
+                              "type": "String"
+                            }
+                          },
+                          {
+                            "source": {
+                              "name": "store_name",
+                              "type": "String"
+                            },
+                            "sink": {
+                              "name": "store_name",
+                              "type": "String"
+                            }
+                          },
+                          {
+                            "source": {
+                              "name": "product_sku",
+                              "type": "String"
+                            },
+                            "sink": {
+                              "name": "product_sku",
+                              "type": "String"
+                            }
+                          },
+                          {
+                            "source": {
+                              "name": "product_name",
+                              "type": "String"
+                            },
+                            "sink": {
+                              "name": "product_name",
+                              "type": "String"
+                            }
+                          },
+                          {
+                            "source": {
+                              "name": "quantity",
+                              "type": "String"
+                            },
+                            "sink": {
+                              "name": "quantity",
+                              "type": "String"
+                            }
+                          },
+                          {
+                            "source": {
+                              "name": "unit_price",
+                              "type": "String"
+                            },
+                            "sink": {
+                              "name": "unit_price",
+                              "type": "String"
+                            }
+                          },
+                          {
+                            "source": {
+                              "name": "channel",
+                              "type": "String"
+                            },
+                            "sink": {
+                              "name": "channel",
+                              "type": "String"
+                            }
+                          },
+                          {
+                            "source": {
+                              "name": "customer_email",
+                              "type": "String"
+                            },
+                            "sink": {
+                              "name": "customer_email",
+                              "type": "String"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "inputs": [
+                      {
+                        "referenceName": "lh_northwind_bronze_files",
+                        "type": "DatasetReference"
+                      }
+                    ],
+                    "outputs": [
+                      {
+                        "referenceName": "lh_northwind_bronze_table",
+                        "type": "DatasetReference"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cleanse_Bronze_To_Silver",
+              "type": "TridentNotebook",
+              "dependsOn": [
+                {
+                  "activity": "ForEach_Daily_File",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ],
+              "policy": {
+                "timeout": "0.01:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "typeProperties": {
+                "notebookId": "nb_northwind_cleanse_orders",
+                "workspaceId": "test-lab",
+                "parameters": {
+                  "p_run_date": {
+                    "value": "@pipeline().parameters.p_run_date",
+                    "type": "Expression"
+                  },
+                  "p_target_table": {
+                    "value": "@pipeline().parameters.p_target_table",
+                    "type": "Expression"
+                  }
+                }
+              }
+            }
+          ],
+          "ifFalseActivities": [
+            {
+              "name": "Fail_No_Files_Arrived",
+              "type": "Fail",
+              "dependsOn": [],
+              "typeProperties": {
+                "message": {
+                  "value": "@concat('No daily order files found in ', pipeline().parameters.p_source_folder, ' for run date ', pipeline().parameters.p_run_date)",
+                  "type": "Expression"
+                },
+                "errorCode": "NW_NO_FILES"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
