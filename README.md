@@ -18,20 +18,20 @@ Official study guide: https://learn.microsoft.com/en-us/credentials/certificatio
 
 ## Episodes
 
-| # | Episode | Length | Exam focus | Folder |
-|---|---|---|---|---|
-| 01 | DP-700 Exam Overview and Microsoft Fabric Foundations | 20 to 22 min | All domains (orientation) | [01-exam-overview-and-fabric-foundations](01-exam-overview-and-fabric-foundations/) |
-| 02 | Configuring Fabric Workspace Settings: Spark, OneLake, Domains and Apache Airflow | 20 to 22 min | Implement and manage | [02-workspace-settings](02-workspace-settings/) |
-| 03 | Lakehouse Essentials: Delta Tables, PySpark and SQL | 22 to 25 min | Ingest and transform | [03-lakehouse-pyspark-sql](03-lakehouse-pyspark-sql/) |
-| 04 | Lifecycle Management: Git Integration, Deployment Pipelines and Database Projects | 22 to 25 min | Implement and manage | [04-lifecycle-management](04-lifecycle-management/) |
-| 05 | Security and Governance Part 1: Workspace, Item and OneLake Security | 19 to 20 min | Implement and manage | [05-security-onelake-access](05-security-onelake-access/) |
-| 06 | Security and Governance Part 2: RLS, CLS, OLS, Dynamic Data Masking, Labels, Endorsement and Audit Logs | 18 to 19 min | Implement and manage | [06-security-masking-governance](06-security-masking-governance/) |
-| 07 | Data Pipelines and Dataflows Gen2: Batch Ingestion | 19 to 20 min | Ingest and transform | [07-pipelines-and-dataflows](07-pipelines-and-dataflows/) |
-| 08 | Loading Patterns: Full, Incremental, Dimensional Models and SCD | 22 to 25 min | Ingest and transform | [08-loading-patterns-dimensional-models](08-loading-patterns-dimensional-models/) |
-| 09 | OneLake Shortcuts, Mirroring and Choosing Data Stores and Tools | 22 to 25 min | Ingest and transform | [09-shortcuts-mirroring-data-stores](09-shortcuts-mirroring-data-stores/) |
-| 10 | Orchestration: Scheduling, Triggers, Parameters and Notebook/Pipeline Patterns | 22 to 25 min | Implement and manage | [10-orchestration](10-orchestration/) |
-| 11 | Real-Time Intelligence: Eventstreams, Eventhouse, KQL and Streaming | 24 to 25 min | Ingest and transform | [11-real-time-intelligence](11-real-time-intelligence/) |
-| 12 | Monitoring, Troubleshooting, Performance Optimization and Exam Strategy | 29 to 30 min | Monitor and optimize | [12-monitoring-optimization-exam-strategy](12-monitoring-optimization-exam-strategy/) |
+| # | Episode | Length | Exam focus | Folder | YouTube Video |
+|---|---|---|---|---| --- |
+| 01 | DP-700 Exam Overview and Microsoft Fabric Foundations | 20 to 22 min | All domains (orientation) | [01-exam-overview-and-fabric-foundations](01-exam-overview-and-fabric-foundations/) | coming soon |
+| 02 | Configuring Fabric Workspace Settings: Spark, OneLake, Domains and Apache Airflow | 20 to 22 min | Implement and manage | [02-workspace-settings](02-workspace-settings/) | coming soon |
+| 03 | Lakehouse Essentials: Delta Tables, PySpark and SQL | 22 to 25 min | Ingest and transform | [03-lakehouse-pyspark-sql](03-lakehouse-pyspark-sql/) | coming soon |
+| 04 | Lifecycle Management: Git Integration, Deployment Pipelines and Database Projects | 22 to 25 min | Implement and manage | [04-lifecycle-management](04-lifecycle-management/) | coming soon |
+| 05 | Security and Governance Part 1: Workspace, Item and OneLake Security | 19 to 20 min | Implement and manage | [05-security-onelake-access](05-security-onelake-access/) | coming soon |
+| 06 | Security and Governance Part 2: RLS, CLS, OLS, Dynamic Data Masking, Labels, Endorsement and Audit Logs | 18 to 19 min | Implement and manage | [06-security-masking-governance](06-security-masking-governance/) | coming soon |
+| 07 | Data Pipelines and Dataflows Gen2: Batch Ingestion | 19 to 20 min | Ingest and transform | [07-pipelines-and-dataflows](07-pipelines-and-dataflows/) | coming soon |
+| 08 | Loading Patterns: Full, Incremental, Dimensional Models and SCD | 22 to 25 min | Ingest and transform | [08-loading-patterns-dimensional-models](08-loading-patterns-dimensional-models/) | coming soon |
+| 09 | OneLake Shortcuts, Mirroring and Choosing Data Stores and Tools | 22 to 25 min | Ingest and transform | [09-shortcuts-mirroring-data-stores](09-shortcuts-mirroring-data-stores/) | coming soon |
+| 10 | Orchestration: Scheduling, Triggers, Parameters and Notebook/Pipeline Patterns | 22 to 25 min | Implement and manage | [10-orchestration](10-orchestration/) | coming soon |
+| 11 | Real-Time Intelligence: Eventstreams, Eventhouse, KQL and Streaming | 24 to 25 min | Ingest and transform | [11-real-time-intelligence](11-real-time-intelligence/) | coming soon |
+| 12 | Monitoring, Troubleshooting, Performance Optimization and Exam Strategy | 29 to 30 min | Monitor and optimize | [12-monitoring-optimization-exam-strategy](12-monitoring-optimization-exam-strategy/) | coming soon |
 
 ## How to use this repo
 
