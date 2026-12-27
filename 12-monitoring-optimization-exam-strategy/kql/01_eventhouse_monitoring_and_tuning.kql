@@ -1,0 +1,81 @@
+// DP-700 Episode 12: Eventhouse monitoring and query tuning
+// KQL database: eh_northwind_telemetry (workspace test-lab)
+// Run one command block at a time in the KQL queryset.
+
+// ============================================================
+// 1. Query diagnostics
+// ============================================================
+// Completed queries that the current user can see, with duration, CPU and cache statistics.
+.show queries
+| where Database == "eh_northwind_telemetry"
+| project StartedOn, Duration, State, TotalCpu, MemoryPeak, FailureReason, Text
+| sort by StartedOn desc
+| take 20
+
+// Queries that are running right now.
+.show running queries
+
+// Slowest completed queries.
+.show queries
+| where Database == "eh_northwind_telemetry"
+| top 10 by Duration desc
+| project StartedOn, Duration, TotalCpu, State, Text
+
+// ============================================================
+// 2. Ingestion diagnostics
+// ============================================================
+// Ingestion failures recorded by data ingestion management commands. Retained for 14 days.
+.show ingestion failures
+
+// ============================================================
+// 3. Table size, hot cache and extents
+// ============================================================
+.show table TelemetryRaw details
+
+.show table TelemetryRaw policy retention
+
+.show table TelemetryRaw policy caching
+
+.show table TelemetryCurated details
+
+// ============================================================
+// 4. Tuning: filter on time first, so later operators scan fewer rows
+// ============================================================
+TelemetryRaw
+| where EventTime between (datetime(2026-12-25 09:00:00) .. datetime(2026-12-25 10:00:00))
+| summarize Events = count() by SourceSystem
+| sort by Events desc
+
+// ============================================================
+// 5. has versus contains
+//    has matches a whole term and can use the term index. It is faster.
+//    contains matches any substring and scans more data.
+// ============================================================
+TelemetryRaw
+| where SourceSystem has "pos"
+| count
+
+TelemetryRaw
+| where SourceSystem contains "po"
+| count
+
+// Prefer has when you look for a full term.
+TelemetryRaw
+| where EventTime > ago(365d)
+| where SourceSystem has "trail_sensor"
+| summarize Readings = count(), AvgTemp = avg(TemperatureC) by DeviceId
+| sort by DeviceId asc
+
+// ============================================================
+// 6. Materialized view: read the pre-aggregated result instead of scanning raw rows
+// ============================================================
+TelemetryByStoreMinute
+| take 10
+
+// ============================================================
+// 7. Compare a raw aggregation with the materialized view result
+// ============================================================
+TelemetryCurated
+| where SourceSystem == "pos"
+| summarize Revenue = sum(Amount) by StoreId
+| sort by StoreId asc
